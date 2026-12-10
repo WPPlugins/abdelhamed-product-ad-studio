@@ -1,0 +1,68 @@
+{
+	"schema": 1,
+	"id": "color-match",
+	"version": 1,
+	"kind": "catalog",
+	"name": { "ar": "تناسق لون المنتج (كتالوج)", "en": "Color Match" },
+	"tags": [ "catalog", "smart-color" ],
+	"styles": [ "soft-beauty", "minimal-luxury", "bold-sale", "tech-dark" ],
+	"ratios": [ "1:1", "4:5", "9:16" ],
+	"price_mode": "meta_overlay",
+	"requires": [ "product.image" ],
+	"background": { "type": "token", "value": "product.dominantSoft" },
+	"safe_zones": { "9:16": { "top": 0.14, "bottom": 0.22 } },
+	"meta_overlay_area": { "x": 0.0, "y": 0.78, "w": 1.0, "h": 0.22 },
+	"layers": [
+		{
+			"id": "halo",
+			"type": "shape",
+			"element": "blob-soft",
+			"opacity": 0.22,
+			"fill": { "type": "token", "value": "product.dominant" },
+			"frame": { "x": 0.5, "y": 0.42, "w": 0.78, "h": 0.58, "anchor": "center" },
+			"ratios": {
+				"9:16": { "frame": { "y": 0.45, "w": 0.82, "h": 0.44 } }
+			}
+		},
+		{
+			"id": "logo",
+			"type": "image",
+			"bind": "brand.logo",
+			"fit": "contain",
+			"autoFrame": false,
+			"frame": { "x": 0.5, "y": 0.08, "w": 0.24, "h": 0.065, "anchor": "center" },
+			"ratios": {
+				"9:16": { "frame": { "y": 0.18, "w": 0.28, "h": 0.045 } }
+			}
+		},
+		{
+			"id": "product",
+			"type": "image",
+			"bind": "product.image",
+			"fit": "contain-trimmed",
+			"removeWhiteBg": true,
+			"shadow": { "type": "contact", "opacity": 0.24, "blur": 0.036 },
+			"frame": { "x": 0.5, "y": 0.45, "w": 0.76, "h": 0.54, "anchor": "center" },
+			"ratios": {
+				"9:16": { "frame": { "y": 0.47, "w": 0.8, "h": 0.43 } }
+			}
+		},
+		{
+			"id": "title-pill",
+			"type": "text",
+			"text": "{{product.short_title}}",
+			"font": "display",
+			"size": 0.034,
+			"minSize": 0.022,
+			"maxLines": 1,
+			"align": "center",
+			"color": { "type": "token", "value": "product.contrastText" },
+			"background": { "type": "token", "value": "product.dominant" },
+			"radius": 0.04,
+			"frame": { "x": 0.5, "y": 0.725, "w": 0.72, "h": 0.07, "anchor": "center" },
+			"ratios": {
+				"9:16": { "frame": { "y": 0.72, "w": 0.76, "h": 0.048 } }
+			}
+		}
+	]
+}

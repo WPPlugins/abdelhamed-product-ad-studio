@@ -1,0 +1,89 @@
+{
+	"schema": 1,
+	"id": "limited-stock",
+	"version": 1,
+	"kind": "social",
+	"name": { "ar": "كمية محدودة", "en": "Limited Stock" },
+	"tags": [ "urgency", "scarcity" ],
+	"styles": [ "bold-sale", "minimal-luxury", "soft-beauty", "tech-dark" ],
+	"ratios": [ "1:1", "4:5", "9:16", "1.91:1" ],
+	"price_mode": "baked",
+	"requires": [ "product.image" ],
+	"background": { "type": "token", "value": "surface" },
+	"safe_zones": { "9:16": { "top": 0.14, "bottom": 0.2 } },
+	"meta_overlay_area": null,
+	"layers": [
+		{
+			"id": "stock-badge",
+			"type": "badge",
+			"element": "pill",
+			"visibleIf": "copy.last_items",
+			"text": "{{copy.last_items}}",
+			"size": 0.04,
+			"minSize": 0.024,
+			"maxLines": 1,
+			"fill": { "type": "token", "value": "primary" },
+			"textColor": { "type": "token", "value": "text_on_primary" },
+			"frame": { "x": 0.5, "y": 0.09, "w": 0.56, "h": 0.085, "anchor": "center" },
+			"ratios": {
+				"9:16": { "frame": { "y": 0.19, "w": 0.6, "h": 0.05 } },
+				"1.91:1": { "frame": { "x": 0.73, "y": 0.16, "w": 0.38, "h": 0.14 } }
+			}
+		},
+		{
+			"id": "stage",
+			"type": "shape",
+			"shape": "rounded",
+			"fill": { "type": "token", "value": "surfaceAlt" },
+			"frame": { "x": 0.5, "y": 0.44, "w": 0.86, "h": 0.52, "anchor": "center" },
+			"ratios": {
+				"9:16": { "frame": { "y": 0.43, "w": 0.84, "h": 0.36 } },
+				"1.91:1": { "frame": { "x": 0.26, "y": 0.5, "w": 0.44, "h": 0.84 } }
+			}
+		},
+		{
+			"id": "product",
+			"type": "image",
+			"bind": "product.image",
+			"fit": "contain-trimmed",
+			"shadow": { "type": "contact", "opacity": 0.24, "blur": 0.035 },
+			"frame": { "x": 0.5, "y": 0.44, "w": 0.74, "h": 0.44, "anchor": "center" },
+			"ratios": {
+				"9:16": { "frame": { "y": 0.43, "w": 0.74, "h": 0.31 } },
+				"1.91:1": { "frame": { "x": 0.26, "y": 0.5, "w": 0.38, "h": 0.72 } }
+			}
+		},
+		{
+			"id": "title",
+			"type": "text",
+			"text": "{{product.short_title}}",
+			"font": "display",
+			"size": 0.044,
+			"minSize": 0.024,
+			"maxLines": 2,
+			"align": "center",
+			"color": { "type": "token", "value": "text" },
+			"frame": { "x": 0.5, "y": 0.77, "w": 0.84, "h": 0.095, "anchor": "center" },
+			"ratios": {
+				"9:16": { "frame": { "y": 0.66, "w": 0.84, "h": 0.06 } },
+				"1.91:1": { "align": "left", "frame": { "x": 0.52, "y": 0.42, "w": 0.42, "h": 0.24, "anchor": "left" } }
+			}
+		},
+		{
+			"id": "price",
+			"type": "text",
+			"text": "{{product.price_formatted}}",
+			"font": "display",
+			"size": 0.068,
+			"minSize": 0.036,
+			"maxLines": 1,
+			"align": "center",
+			"color": { "type": "token", "value": "primary" },
+			"frame": { "x": 0.5, "y": 0.895, "w": 0.74, "h": 0.095, "anchor": "center" },
+			"ratios": {
+				"9:16": { "frame": { "y": 0.74, "w": 0.74, "h": 0.06 } },
+				"1.91:1": { "align": "left", "frame": { "x": 0.52, "y": 0.74, "w": 0.42, "h": 0.2, "anchor": "left" } }
+			}
+		}
+	]
+}

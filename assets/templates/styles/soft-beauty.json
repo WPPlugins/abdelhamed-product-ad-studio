@@ -1,0 +1,19 @@
+{
+	"id": "soft-beauty",
+	"name": { "ar": "نعومة وجمال", "en": "Soft Beauty" },
+	"badgeElement": "pill",
+	"cornerRadius": 0.045,
+	"shadowStrength": 0.85,
+	"colors": {
+		"surface": "#FFF7F9",
+		"surfaceAlt": "#FCECF1",
+		"text": "#2A1F2D",
+		"textMuted": "#6B5670"
+	},
+	"fonts": {
+		"ar_display": "tajawal-800",
+		"ar_body": "tajawal-500",
+		"en_display": "playfair-display-700",
+		"en_body": "inter-500"
+	}
+}

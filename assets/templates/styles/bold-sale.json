@@ -1,0 +1,19 @@
+{
+	"id": "bold-sale",
+	"name": { "ar": "عروض جريئة", "en": "Bold Sale" },
+	"badgeElement": "starburst",
+	"cornerRadius": 0.03,
+	"shadowStrength": 1.15,
+	"colors": {
+		"surface": "#FFFDF9",
+		"surfaceAlt": "#FFF4EA",
+		"text": "#111827",
+		"textMuted": "#4B5563"
+	},
+	"fonts": {
+		"ar_display": "cairo-800",
+		"ar_body": "cairo-500",
+		"en_display": "inter-800",
+		"en_body": "inter-500"
+	}
+}

@@ -1,0 +1,20 @@
+{
+	"id": "minimal-luxury",
+	"name": { "ar": "فخامة هادئة", "en": "Minimal Luxury" },
+	"badgeElement": "ribbon",
+	"cornerRadius": 0.012,
+	"shadowStrength": 0.75,
+	"colors": {
+		"surface": "#FAF8F5",
+		"surfaceAlt": "#F1ECE4",
+		"text": "#1C1917",
+		"textMuted": "#57534E",
+		"accent": "#C8A96A"
+	},
+	"fonts": {
+		"ar_display": "ibm-plex-sans-arabic-700",
+		"ar_body": "ibm-plex-sans-arabic-500",
+		"en_display": "playfair-display-700",
+		"en_body": "inter-500"
+	}
+}

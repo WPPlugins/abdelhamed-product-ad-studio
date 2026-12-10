@@ -1,0 +1,64 @@
+{
+	"schema": 1,
+	"id": "corner-badge",
+	"version": 1,
+	"kind": "catalog",
+	"name": { "ar": "شارة الزاوية (كتالوج)", "en": "Corner Badge" },
+	"tags": [ "catalog", "general" ],
+	"styles": [ "bold-sale", "minimal-luxury", "soft-beauty", "tech-dark" ],
+	"ratios": [ "1:1", "4:5", "9:16" ],
+	"price_mode": "meta_overlay",
+	"requires": [ "product.image" ],
+	"background": { "type": "token", "value": "surface" },
+	"safe_zones": { "9:16": { "top": 0.14, "bottom": 0.22 } },
+	"meta_overlay_area": { "x": 0.0, "y": 0.78, "w": 1.0, "h": 0.22 },
+	"layers": [
+		{
+			"id": "backdrop",
+			"type": "shape",
+			"shape": "rounded",
+			"fill": { "type": "token", "value": "surfaceAlt" },
+			"frame": { "x": 0.5, "y": 0.42, "w": 0.9, "h": 0.68, "anchor": "center" },
+			"ratios": {
+				"9:16": { "frame": { "y": 0.46, "w": 0.88, "h": 0.56 } }
+			}
+		},
+		{
+			"id": "logo",
+			"type": "image",
+			"bind": "brand.logo",
+			"fit": "contain",
+			"autoFrame": false,
+			"frame": { "x": 0.09, "y": 0.1, "w": 0.22, "h": 0.07, "anchor": "top-left" },
+			"ratios": {
+				"9:16": { "frame": { "x": 0.1, "y": 0.2, "w": 0.24, "h": 0.045, "anchor": "top-left" } }
+			}
+		},
+		{
+			"id": "corner-cta",
+			"type": "badge",
+			"element": "ribbon",
+			"text": "{{brand.cta}}",
+			"size": 0.032,
+			"minSize": 0.02,
+			"maxLines": 1,
+			"fill": { "type": "token", "value": "primary" },
+			"textColor": { "type": "token", "value": "text_on_primary" },
+			"frame": { "x": 0.91, "y": 0.1, "w": 0.3, "h": 0.08, "anchor": "top-right" },
+			"ratios": {
+				"9:16": { "frame": { "x": 0.9, "y": 0.2, "w": 0.34, "h": 0.048, "anchor": "top-right" } }
+			}
+		},
+		{
+			"id": "product",
+			"type": "image",
+			"bind": "product.image",
+			"fit": "contain-trimmed",
+			"shadow": { "type": "contact", "opacity": 0.24, "blur": 0.035 },
+			"frame": { "x": 0.5, "y": 0.45, "w": 0.78, "h": 0.54, "anchor": "center" },
+			"ratios": {
+				"9:16": { "frame": { "y": 0.47, "w": 0.8, "h": 0.44 } }
+			}
+		}
+	]
+}

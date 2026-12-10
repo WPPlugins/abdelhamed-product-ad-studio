@@ -1,0 +1,20 @@
+{
+	"id": "tech-dark",
+	"name": { "ar": "تقني داكن", "en": "Tech Dark" },
+	"badgeElement": "pill",
+	"cornerRadius": 0.025,
+	"shadowStrength": 1.35,
+	"colors": {
+		"surface": "#0B1120",
+		"surfaceAlt": "#151F38",
+		"text": "#F8FAFC",
+		"textMuted": "#CBD5E1",
+		"accent": "#38BDF8"
+	},
+	"fonts": {
+		"ar_display": "noto-kufi-arabic-800",
+		"ar_body": "ibm-plex-sans-arabic-500",
+		"en_display": "inter-800",
+		"en_body": "inter-500"
+	}
+}

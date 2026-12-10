@@ -1,0 +1,169 @@
+<?php
+/**
+ * Public secret-key protected REST endpoints serving Meta catalog CSV & XML feeds (SPEC.md §9.3 A).
+ *
+ * @package AbdelhamedAdStudio\Feed
+ */
+
+namespace AbdelhamedAdStudio\Feed;
+
+use AbdelhamedAdStudio\Plugin;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Registers GET /apas/v1/feed/meta.csv and /feed/meta.xml with secret key verification.
+ *
+ * @since 1.0.0
+ */
+final class MetaFeed {
+
+	/**
+	 * Register REST routes, binary/text streaming filter, and cron callback.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	public function register() {
+		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+		add_filter( 'rest_pre_serve_request', array( $this, 'serve_feed_file' ), 10, 4 );
+		add_action( 'apas_rebuild_meta_feed', array( FeedBuilder::class, 'rebuild_all' ) );
+	}
+
+	/**
+	 * Register feed REST routes.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	public function register_routes() {
+		register_rest_route(
+			APAS_REST_NAMESPACE,
+			'/feed/meta\.(?P<format>csv|xml)',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_feed' ),
+				'permission_callback' => array( $this, 'verify_feed_key' ),
+				'args'                => array(
+					'format' => array(
+						'required'          => true,
+						'sanitize_callback' => 'sanitize_key',
+					),
+					'key'    => array(
+						'required'          => true,
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Verify feed is enabled and request secret key matches via constant-time hash_equals().
+	 *
+	 * @since 1.0.0
+	 * @param \WP_REST_Request $request REST request.
+	 * @return bool|\WP_Error
+	 */
+	public function verify_feed_key( \WP_REST_Request $request ) {
+		$settings = wp_parse_args( (array) get_option( APAS_OPTION_SETTINGS, array() ), Plugin::default_settings() );
+		if ( empty( $settings['feed_enabled'] ) ) {
+			return new \WP_Error(
+				'apas_feed_disabled',
+				__( 'Meta catalog feed is currently disabled in Abdelhamed Product Ad Studio settings.', 'abdelhamed-product-ad-studio' ),
+				array( 'status' => 403 )
+			);
+		}
+
+		$stored_key   = (string) $settings['feed_key'];
+		$provided_key = (string) $request->get_param( 'key' );
+
+		if ( '' === $stored_key || '' === $provided_key || ! hash_equals( $stored_key, $provided_key ) ) {
+			return new \WP_Error(
+				'apas_invalid_feed_key',
+				__( 'Invalid catalog feed key.', 'abdelhamed-product-ad-studio' ),
+				array( 'status' => 403 )
+			);
+		}
+
+		return true;
+	}
+
+	/**
+	 * Prepare cached feed file for raw streaming (building on-demand if missing).
+	 *
+	 * @since 1.0.0
+	 * @param \WP_REST_Request $request REST request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function get_feed( \WP_REST_Request $request ) {
+		$format = 'xml' === $request->get_param( 'format' ) ? 'xml' : 'csv';
+		$paths  = FeedBuilder::get_feed_paths();
+		$file   = $paths[ $format ];
+
+		if ( ! is_readable( $file ) ) {
+			FeedBuilder::rebuild_all();
+		}
+
+		if ( ! is_readable( $file ) ) {
+			return new \WP_Error(
+				'apas_feed_unavailable',
+				__( 'Catalog feed could not be generated.', 'abdelhamed-product-ad-studio' ),
+				array( 'status' => 500 )
+			);
+		}
+
+		return new \WP_REST_Response(
+			array(
+				'__apas_feed_file' => $file,
+				'__apas_feed_mime' => 'xml' === $format ? 'application/xml; charset=UTF-8' : 'text/csv; charset=UTF-8',
+				'__apas_feed_name' => 'apas-meta-catalog.' . $format,
+			),
+			200
+		);
+	}
+
+	/**
+	 * Stream raw CSV/XML feed content cleanly using WP_Filesystem.
+	 *
+	 * @since 1.0.0
+	 * @param bool              $served  Already served flag.
+	 * @param \WP_HTTP_Response $result  Response object.
+	 * @param \WP_REST_Request  $request Request object.
+	 * @param \WP_REST_Server   $server  Server instance.
+	 * @return bool
+	 */
+	public function serve_feed_file( $served, $result, $request, $server ) {
+		if ( $served || ! $result instanceof \WP_HTTP_Response ) {
+			return $served;
+		}
+
+		$data = $result->get_data();
+		if ( ! is_array( $data ) || empty( $data['__apas_feed_file'] ) ) {
+			return $served;
+		}
+
+		global $wp_filesystem;
+		if ( ! $wp_filesystem ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			WP_Filesystem();
+		}
+
+		$content = $wp_filesystem ? $wp_filesystem->get_contents( (string) $data['__apas_feed_file'] ) : false;
+		if ( false === $content ) {
+			return $served;
+		}
+
+		$server->send_header( 'Content-Type', (string) $data['__apas_feed_mime'] );
+		$server->send_header( 'Content-Disposition', 'inline; filename="' . sanitize_file_name( (string) $data['__apas_feed_name'] ) . '"' );
+		$server->send_header( 'Cache-Control', 'public, max-age=300' );
+		$server->send_header( 'X-Content-Type-Options', 'nosniff' );
+
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-escaped RFC-4180 CSV / XML feed generated by FeedBuilder.
+		echo $content;
+
+		return true;
+	}
+}

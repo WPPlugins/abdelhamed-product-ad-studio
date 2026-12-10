@@ -1,0 +1,390 @@
+.apas-admin-wrap {
+	margin-inline-end: 20px;
+}
+
+.apas-app,
+.apas-app * {
+	box-sizing: border-box;
+}
+
+.apas-shell {
+	max-width: 1320px;
+	margin-block-start: 16px;
+}
+
+.apas-topbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 18px;
+	margin-block-end: 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+}
+
+.apas-topbar__title {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.apas-topbar__subtitle {
+	margin: 2px 0 0;
+	font-size: 13px;
+	color: #64748b;
+}
+
+.apas-topbar__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.apas-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	background: #f1f5f9;
+	color: #334155;
+}
+
+.apas-badge--fresh {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.apas-badge--stale {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.apas-badge--missing {
+	background: #f1f5f9;
+	color: #475569;
+}
+
+.apas-grid-2 {
+	display: grid;
+	grid-template-columns: minmax(320px, 1fr) minmax(320px, 1.1fr);
+	gap: 18px;
+	align-items: start;
+}
+
+.apas-editor-layout {
+	display: grid;
+	grid-template-columns: 310px minmax(360px, 1fr) 310px;
+	gap: 16px;
+	align-items: start;
+}
+
+@media (max-width: 1180px) {
+
+	.apas-editor-layout,
+	.apas-grid-2 {
+		grid-template-columns: 1fr;
+	}
+}
+
+.apas-panel {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	padding: 16px;
+}
+
+.apas-panel__title {
+	margin: 0 0 12px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.apas-templates-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 10px;
+	max-height: 620px;
+	overflow-y: auto;
+	padding-inline-end: 2px;
+}
+
+.apas-template-card {
+	position: relative;
+	padding: 6px;
+	border: 2px solid #e2e8f0;
+	border-radius: 8px;
+	background: #f8fafc;
+	cursor: pointer;
+	text-align: center;
+	transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.apas-template-card:hover {
+	border-color: #94a3b8;
+}
+
+.apas-template-card.is-selected {
+	border-color: #2271b1;
+	background: #eff6ff;
+}
+
+.apas-template-card canvas {
+	width: 100%;
+	height: auto;
+	display: block;
+	border-radius: 6px;
+	background: #fff;
+}
+
+.apas-template-card__label {
+	margin-block-start: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #1e293b;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.apas-stage-wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background: #f1f5f9;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	padding: 18px;
+	min-height: 540px;
+}
+
+.apas-stage-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
+	margin-block-end: 14px;
+}
+
+.apas-canvas-stage {
+	position: relative;
+	display: inline-block;
+	line-height: 0;
+	box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+	border-radius: 8px;
+	overflow: hidden;
+	background: #fff;
+	user-select: none;
+}
+
+.apas-canvas-stage canvas {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.apas-hit-overlay {
+	position: absolute;
+	inset: 0;
+	cursor: default;
+}
+
+.apas-layer-box {
+	position: absolute;
+	border: 2px solid #2271b1;
+	background: rgba(34, 113, 177, 0.08);
+	pointer-events: none;
+}
+
+.apas-resize-handle {
+	position: absolute;
+	width: 12px;
+	height: 12px;
+	background: #fff;
+	border: 2px solid #2271b1;
+	border-radius: 3px;
+	pointer-events: auto;
+	cursor: nwse-resize;
+}
+
+.apas-resize-handle--se {
+	inset-inline-end: -6px;
+	inset-block-end: -6px;
+}
+
+.apas-snap-line-v {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 1px;
+	background: #ef4444;
+	pointer-events: none;
+}
+
+.apas-snap-line-h {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: #ef4444;
+	pointer-events: none;
+}
+
+.apas-pill-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-block-end: 12px;
+}
+
+.apas-color-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px;
+	margin-block-end: 14px;
+}
+
+.apas-color-field {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+}
+
+.apas-color-field input[type="color"] {
+	width: 34px;
+	height: 34px;
+	border: 0;
+	padding: 0;
+	background: transparent;
+	cursor: pointer;
+}
+
+.apas-preview-pair {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px;
+}
+
+.apas-preview-pair canvas {
+	width: 100%;
+	height: auto;
+	border-radius: 8px;
+	border: 1px solid #e2e8f0;
+}
+
+.apas-catalog-preview-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+	gap: 12px;
+	margin-block: 14px;
+}
+
+.apas-catalog-preview-card {
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	padding: 8px;
+	text-align: center;
+}
+
+.apas-catalog-preview-card canvas {
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+	display: block;
+}
+
+.apas-progress-bar {
+	width: 100%;
+	height: 12px;
+	background: #e2e8f0;
+	border-radius: 999px;
+	overflow: hidden;
+	margin-block: 10px;
+}
+
+.apas-progress-bar__fill {
+	height: 100%;
+	background: linear-gradient(90deg, #2271b1, #0ea5e9);
+	transition: width 0.25s ease;
+}
+
+.apas-history-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	margin-block-start: 10px;
+}
+
+.apas-history-item {
+	position: relative;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	overflow: hidden;
+	background: #fff;
+}
+
+.apas-history-item img {
+	width: 100%;
+	height: 74px;
+	object-fit: cover;
+	display: block;
+}
+
+.apas-guardrail-box {
+	padding: 12px 14px;
+	border-inline-start: 4px solid #2271b1;
+	background: #f0f6fc;
+	border-radius: 6px;
+	margin-block: 12px;
+	font-size: 13px;
+	color: #1e293b;
+}
+
+.apas-wizard-steps {
+	display: flex;
+	gap: 8px;
+	margin-block-end: 16px;
+}
+
+.apas-wizard-step {
+	flex: 1;
+	padding: 10px 12px;
+	border-radius: 8px;
+	background: #f1f5f9;
+	font-size: 13px;
+	font-weight: 600;
+	color: #475569;
+	text-align: center;
+}
+
+.apas-wizard-step.is-active {
+	background: #2271b1;
+	color: #fff;
+}
+
+.apas-code-field {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-block: 8px;
+}
+
+.apas-code-field input {
+	flex: 1;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12px;
+}

@@ -1,0 +1,20 @@
+{
+	"name": "abdelhamed-product-ad-studio",
+	"version": "1.0.0",
+	"description": "Local Ad Creatives & Catalog Images for WooCommerce.",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js src tests/js",
+		"lint:css": "wp-scripts lint-style \"src/**/*.css\"",
+		"test:unit": "wp-scripts test-unit-js"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.15.0"
+	},
+	"dependencies": {
+		"jszip": "^3.10.2"
+	}
+}

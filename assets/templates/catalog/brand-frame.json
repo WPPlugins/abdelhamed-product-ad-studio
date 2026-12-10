@@ -1,0 +1,63 @@
+{
+	"schema": 1,
+	"id": "brand-frame",
+	"version": 1,
+	"kind": "catalog",
+	"name": { "ar": "إطار البراند (كتالوج)", "en": "Brand Frame" },
+	"tags": [ "catalog", "general" ],
+	"styles": [ "bold-sale", "minimal-luxury", "soft-beauty", "tech-dark" ],
+	"ratios": [ "1:1", "4:5", "9:16" ],
+	"price_mode": "meta_overlay",
+	"requires": [ "product.image" ],
+	"background": { "type": "token", "value": "surface" },
+	"safe_zones": { "9:16": { "top": 0.14, "bottom": 0.22 } },
+	"meta_overlay_area": { "x": 0.0, "y": 0.78, "w": 1.0, "h": 0.22 },
+	"layers": [
+		{
+			"id": "outer-border",
+			"type": "shape",
+			"shape": "rounded",
+			"stroke": { "type": "token", "value": "primary" },
+			"strokeWidth": 0.014,
+			"frame": { "x": 0.5, "y": 0.5, "w": 0.94, "h": 0.94, "anchor": "center" }
+		},
+		{
+			"id": "logo",
+			"type": "image",
+			"bind": "brand.logo",
+			"fit": "contain",
+			"autoFrame": false,
+			"frame": { "x": 0.08, "y": 0.06, "w": 0.22, "h": 0.075, "anchor": "top-left" },
+			"ratios": {
+				"9:16": { "frame": { "x": 0.5, "y": 0.17, "w": 0.28, "h": 0.048, "anchor": "center" } }
+			}
+		},
+		{
+			"id": "product",
+			"type": "image",
+			"bind": "product.image",
+			"fit": "contain-trimmed",
+			"shadow": { "type": "contact", "opacity": 0.22, "blur": 0.032 },
+			"frame": { "x": 0.5, "y": 0.44, "w": 0.76, "h": 0.56, "anchor": "center" },
+			"ratios": {
+				"4:5": { "frame": { "y": 0.43, "w": 0.78, "h": 0.54 } },
+				"9:16": { "frame": { "y": 0.46, "w": 0.8, "h": 0.44 } }
+			}
+		},
+		{
+			"id": "title",
+			"type": "text",
+			"text": "{{product.short_title}}",
+			"font": "display",
+			"size": 0.038,
+			"minSize": 0.024,
+			"maxLines": 1,
+			"align": "center",
+			"color": { "type": "token", "value": "text" },
+			"frame": { "x": 0.5, "y": 0.735, "w": 0.82, "h": 0.06, "anchor": "center" },
+			"ratios": {
+				"9:16": { "frame": { "y": 0.725, "w": 0.82, "h": 0.045 } }
+			}
+		}
+	]
+}

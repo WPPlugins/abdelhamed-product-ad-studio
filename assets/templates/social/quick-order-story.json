@@ -1,0 +1,94 @@
+{
+	"schema": 1,
+	"id": "quick-order-story",
+	"version": 1,
+	"kind": "social",
+	"name": { "ar": "ستوري للطلب السريع", "en": "Quick Order Story" },
+	"tags": [ "story", "mobile", "chat" ],
+	"styles": [ "bold-sale", "soft-beauty", "minimal-luxury", "tech-dark" ],
+	"ratios": [ "9:16", "4:5" ],
+	"price_mode": "baked",
+	"requires": [ "product.image" ],
+	"background": { "type": "token", "value": "surface" },
+	"safe_zones": { "9:16": { "top": 0.14, "bottom": 0.2 } },
+	"meta_overlay_area": null,
+	"layers": [
+		{
+			"id": "hero-blob",
+			"type": "shape",
+			"element": "blob-soft",
+			"fill": { "type": "token", "value": "product.dominantSoft" },
+			"frame": { "x": 0.5, "y": 0.39, "w": 0.86, "h": 0.44, "anchor": "center" },
+			"ratios": {
+				"4:5": { "frame": { "y": 0.38, "w": 0.84, "h": 0.52 } }
+			}
+		},
+		{
+			"id": "logo",
+			"type": "image",
+			"bind": "brand.logo",
+			"fit": "contain",
+			"autoFrame": false,
+			"frame": { "x": 0.5, "y": 0.18, "w": 0.28, "h": 0.045, "anchor": "center" },
+			"ratios": {
+				"4:5": { "frame": { "y": 0.08, "w": 0.24, "h": 0.06 } }
+			}
+		},
+		{
+			"id": "product",
+			"type": "image",
+			"bind": "product.image",
+			"fit": "contain-trimmed",
+			"shadow": { "type": "contact", "opacity": 0.24, "blur": 0.035 },
+			"frame": { "x": 0.5, "y": 0.4, "w": 0.78, "h": 0.35, "anchor": "center" },
+			"ratios": {
+				"4:5": { "frame": { "y": 0.39, "w": 0.76, "h": 0.45 } }
+			}
+		},
+		{
+			"id": "title",
+			"type": "text",
+			"text": "{{product.short_title}}",
+			"font": "display",
+			"size": 0.046,
+			"minSize": 0.026,
+			"maxLines": 2,
+			"align": "center",
+			"color": { "type": "token", "value": "text" },
+			"frame": { "x": 0.5, "y": 0.625, "w": 0.84, "h": 0.065, "anchor": "center" },
+			"ratios": {
+				"4:5": { "frame": { "y": 0.68, "w": 0.84, "h": 0.085 } }
+			}
+		},
+		{
+			"id": "price",
+			"type": "text",
+			"text": "{{product.price_formatted}}",
+			"font": "display",
+			"size": 0.072,
+			"minSize": 0.038,
+			"maxLines": 1,
+			"align": "center",
+			"color": { "type": "token", "value": "primary" },
+			"frame": { "x": 0.5, "y": 0.695, "w": 0.76, "h": 0.055, "anchor": "center" },
+			"ratios": {
+				"4:5": { "frame": { "y": 0.78, "w": 0.74, "h": 0.08 } }
+			}
+		},
+		{
+			"id": "chat-cta",
+			"type": "badge",
+			"element": "pill",
+			"text": "{{copy.chat_prompt}}",
+			"size": 0.036,
+			"minSize": 0.022,
+			"maxLines": 1,
+			"fill": { "type": "token", "value": "primary" },
+			"textColor": { "type": "token", "value": "text_on_primary" },
+			"frame": { "x": 0.5, "y": 0.765, "w": 0.68, "h": 0.055, "anchor": "center" },
+			"ratios": {
+				"4:5": { "frame": { "y": 0.895, "w": 0.68, "h": 0.085 } }
+			}
+		}
+	]
+}

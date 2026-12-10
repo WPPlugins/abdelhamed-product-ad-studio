@@ -1,0 +1,115 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://apas.local/schemas/template-v1.json",
+	"title": "Abdelhamed Product Ad Studio Ad Creative Template v1",
+	"type": "object",
+	"required": [
+		"schema",
+		"id",
+		"version",
+		"kind",
+		"name",
+		"ratios",
+		"price_mode",
+		"background",
+		"layers"
+	],
+	"properties": {
+		"schema": { "type": "integer", "const": 1 },
+		"id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$" },
+		"version": { "type": "integer", "minimum": 1 },
+		"kind": { "type": "string", "enum": [ "social", "catalog" ] },
+		"name": {
+			"type": "object",
+			"required": [ "ar", "en" ],
+			"properties": {
+				"ar": { "type": "string", "minLength": 1 },
+				"en": { "type": "string", "minLength": 1 }
+			}
+		},
+		"tags": {
+			"type": "array",
+			"items": { "type": "string" }
+		},
+		"styles": {
+			"type": "array",
+			"items": { "type": "string" }
+		},
+		"ratios": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "string",
+				"enum": [ "1:1", "4:5", "9:16", "1.91:1" ]
+			}
+		},
+		"price_mode": {
+			"type": "string",
+			"enum": [ "baked", "meta_overlay", "none" ]
+		},
+		"requires": {
+			"type": "array",
+			"items": { "type": "string" }
+		},
+		"background": {
+			"type": "object",
+			"required": [ "type" ]
+		},
+		"layers": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"required": [ "id", "type", "frame" ],
+				"properties": {
+					"id": { "type": "string", "minLength": 1 },
+					"type": {
+						"type": "string",
+						"enum": [
+							"image",
+							"text",
+							"shape",
+							"badge",
+							"gradient",
+							"group"
+						]
+					},
+					"frame": {
+						"type": "object",
+						"required": [ "x", "y", "w", "h" ],
+						"properties": {
+							"x": { "type": "number", "minimum": 0, "maximum": 1 },
+							"y": { "type": "number", "minimum": 0, "maximum": 1 },
+							"w": { "type": "number", "exclusiveMinimum": 0, "maximum": 1.2 },
+							"h": { "type": "number", "exclusiveMinimum": 0, "maximum": 1.2 },
+							"anchor": {
+								"type": "string",
+								"enum": [
+									"center",
+									"top-left",
+									"top-right",
+									"bottom-left",
+									"bottom-right",
+									"top",
+									"bottom",
+									"left",
+									"right"
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"safe_zones": { "type": [ "object", "null" ] },
+		"meta_overlay_area": {
+			"type": [ "object", "null" ],
+			"properties": {
+				"x": { "type": "number", "minimum": 0, "maximum": 1 },
+				"y": { "type": "number", "minimum": 0, "maximum": 1 },
+				"w": { "type": "number", "minimum": 0, "maximum": 1 },
+				"h": { "type": "number", "minimum": 0, "maximum": 1 }
+			}
+		}
+	}
+}
